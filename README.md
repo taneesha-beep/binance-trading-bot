@@ -4,7 +4,7 @@ A simple Python CLI application to place Market and Limit orders on Binance Futu
 
 ---
 
-## 🚀 Setup
+## -> Setup:
 
 ### 1. Clone the repository
 
@@ -56,7 +56,7 @@ Get keys from: https://testnet.binancefuture.com
 
 ---
 
-## ▶️ Run the Bot
+## -> Run the Bot:
 
 Run from project root (where `cli.py` is located)
 
@@ -74,7 +74,7 @@ python cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.004 --price 
 
 ---
 
-## 📝 Notes
+## -> Notes:
 
 - Use Binance Futures **Testnet only**
 - Minimum order value: **100 USDT**
