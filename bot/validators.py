@@ -1,4 +1,5 @@
 import logging
+import re
 
 logger = logging.getLogger("trading_bot.validators")
 
@@ -13,7 +14,7 @@ class ValidationError(Exception):
 
 def validate_symbol(symbol: str) -> str:
     symbol = symbol.strip().upper()
-    if not symbol or not symbol.isalpha():
+    if not symbol or not re.fullmatch(r"[A-Z0-9_]+", symbol):
         raise ValidationError(
             f"Invalid symbol '{symbol}'. Must be alphabetic (e.g., BTCUSDT, ETHUSDT)."
         )
@@ -41,37 +42,27 @@ def validate_order_type(order_type: str) -> str:
     return order_type
 
 
-def validate_quantity(quantity: str) -> float:
+def _validate_positive_float(raw: str, field_name: str) -> float:
     try:
-        qty = float(quantity)
-        if qty <= 0:
-            raise ValidationError(f"Quantity must be greater than 0. Got: {qty}")
-        logger.debug(f"Quantity validated: {qty}")
-        return qty
+        value = float(raw)
     except ValueError:
-        raise ValidationError(f"Quantity must be a valid number. Got: '{quantity}'")
+        raise ValidationError(f"{field_name} must be a valid number. Got: '{raw}'")
+    if value <= 0:
+        raise ValidationError(f"{field_name} must be greater than 0. Got: {value}")
+    logger.debug(f"{field_name} validated: {value}")
+    return value
+
+
+def validate_quantity(quantity: str) -> float:
+    return _validate_positive_float(quantity, "Quantity")
 
 
 def validate_price(price: str) -> float:
-    try:
-        p = float(price)
-        if p <= 0:
-            raise ValidationError(f"Price must be greater than 0. Got: {p}")
-        logger.debug(f"Price validated: {p}")
-        return p
-    except ValueError:
-        raise ValidationError(f"Price must be a valid number. Got: '{price}'")
+    return _validate_positive_float(price, "Price")
 
 
 def validate_stop_price(stop_price: str) -> float:
-    try:
-        sp = float(stop_price)
-        if sp <= 0:
-            raise ValidationError(f"Stop price must be greater than 0. Got: {sp}")
-        logger.debug(f"Stop price validated: {sp}")
-        return sp
-    except ValueError:
-        raise ValidationError(f"Stop price must be a valid number. Got: '{stop_price}'")
+    return _validate_positive_float(stop_price, "Stop price")
 
 
 def validate_order_inputs(
