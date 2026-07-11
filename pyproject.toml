@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "binance-trading-bot"
+version = "0.1.0"
+description = "CLI tool to place Market, Limit, and Stop-Market orders on Binance Futures Testnet"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+trading-bot = "cli:main"
+
+[tool.setuptools]
+py-modules = ["cli"]
+packages = ["bot"]
