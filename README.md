@@ -9,8 +9,8 @@ A simple Python CLI application to place Market and Limit orders on Binance Futu
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/trading_bot.git
-cd trading_bot
+git clone https://github.com/taneesha-beep/binance-trading-bot.git
+cd binance-trading-bot
 ```
 
 ### 2. Create and activate virtual environment
