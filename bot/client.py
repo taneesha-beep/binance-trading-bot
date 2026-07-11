@@ -79,7 +79,8 @@ class BinanceClient:
         data = response.json()
 
         # Binance wraps errors as {"code": -XXXX, "msg": "..."}
-        if isinstance(data, dict) and "code" in data and data["code"] != 200:
+        code = data.get("code") if isinstance(data, dict) else None
+        if isinstance(code, (int, float)) and code < 0:
             raise BinanceAPIError(data["code"], data.get("msg", "Unknown error"))
 
         return data
